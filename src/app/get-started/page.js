@@ -120,7 +120,10 @@ export default function GetStartedPage() {
   return (
     <div className="relative min-h-screen overflow-hidden bg-ink-2 grain">
       <div className="pointer-events-none absolute inset-0 plan-grid [mask-image:radial-gradient(ellipse_at_50%_0%,black,transparent_70%)]" />
-      <div className="pointer-events-none absolute left-1/2 top-0 h-[36rem] w-[36rem] -translate-x-1/2 rounded-full bg-accent/[0.06] blur-[150px]" />
+      <div
+        className="bloom pointer-events-none absolute left-1/2 top-0 h-[48rem] w-[48rem] -translate-x-1/2"
+        style={{ "--bloom": 0.08 }}
+      />
 
       <div className="relative z-10 mx-auto max-w-[1400px] px-6 pb-28 pt-36 md:px-12 md:pt-44">
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-24">
@@ -212,7 +215,7 @@ export default function GetStartedPage() {
               })}
             </div>
 
-            <div className="relative overflow-hidden rounded-[1.75rem] border border-line bg-surface-2/50 p-8 backdrop-blur-sm md:p-12">
+            <div className="relative overflow-hidden rounded-[1.75rem] border border-line bg-surface-2/80 p-8 md:p-12">
               <span className="pointer-events-none absolute inset-y-0 left-0 w-[5px] timber opacity-80" />
 
               <AnimatePresence mode="wait">

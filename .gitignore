@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Source image library — 135MB of originals kept beside the project.
+# Not served and not imported; ignored so git and the dev-server file
+# watcher both leave it alone.
+/maizen_images

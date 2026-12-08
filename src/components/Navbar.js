@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ArrowRight } from "lucide-react";
+import { Menu, X, ArrowRight, Mail } from "lucide-react";
 import { useState, useEffect } from "react";
 
 const links = [
@@ -39,7 +39,7 @@ export default function Navbar() {
         className={`pointer-events-auto relative mx-auto flex max-w-[1400px] items-center justify-between rounded-full transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]
           ${
             scrolled
-              ? "border border-line bg-ink-2/80 px-5 py-2.5 shadow-[0_18px_60px_rgba(0,0,0,0.5)] backdrop-blur-2xl md:px-7"
+              ? "border border-line bg-ink-2/95 px-5 py-2.5 shadow-[0_18px_60px_rgba(0,0,0,0.5)] md:px-7"
               : "border border-transparent bg-transparent px-1 py-3 md:px-2"
           }`}
       >
@@ -114,9 +114,12 @@ export default function Navbar() {
 
         {/* Right cluster */}
         <div className="hidden shrink-0 items-center gap-7 md:flex">
+          {/* The centred nav is absolutely positioned and so does not push
+              this cluster aside; below xl the two collided. The number is
+              still one tap away in the hero, the menu and the footer. */}
           <a
             href="tel:+251911636407"
-            className="group flex items-center gap-2.5 font-mono text-[11px] tracking-wider text-foreground/40 transition-colors duration-300 hover:text-accent"
+            className="group hidden items-center gap-2.5 font-mono text-[11px] tracking-wider text-foreground/40 transition-colors duration-300 hover:text-accent xl:flex"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-accent breathe" />
             +251 911 636 407
@@ -172,11 +175,11 @@ export default function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: -12, filter: "blur(10px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            exit={{ opacity: 0, y: -12, filter: "blur(10px)" }}
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="pointer-events-auto absolute inset-x-5 top-[calc(100%+6px)] overflow-hidden rounded-3xl border border-line bg-ink-2/95 p-3 shadow-[0_30px_80px_rgba(0,0,0,0.7)] backdrop-blur-2xl md:hidden"
+            className="pointer-events-auto absolute inset-x-5 top-[calc(100%+6px)] overflow-hidden rounded-3xl border border-line bg-ink-2 p-3 shadow-[0_30px_80px_rgba(0,0,0,0.7)] md:hidden"
           >
             <span className="pointer-events-none absolute inset-x-12 top-0 h-px rule-accent" />
             <div className="pointer-events-none absolute inset-y-0 left-0 w-[4px] timber opacity-80" />
@@ -208,6 +211,13 @@ export default function Navbar() {
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-accent breathe" />
                 +251 911 636 407
+              </a>
+              <a
+                href="mailto:maizen@maizenworkshop.com.et"
+                className="flex items-center gap-3 px-3 py-2 font-mono text-xs text-foreground/50"
+              >
+                <Mail size={13} className="shrink-0 text-accent" />
+                maizen@maizenworkshop.com.et
               </a>
               <Link
                 href="/get-started"

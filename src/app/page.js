@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -14,13 +14,43 @@ import {
   PencilRuler,
   Palette,
   Phone,
+  Mail,
 } from "lucide-react";
-import DovetailScene from "../components/DovetailScene";
+import HeroPiece from "../components/HeroPiece";
 import { featured } from "../data/projects";
 
 /* ── Motion primitives ───────────────────────────────────────────────── */
 
 const EASE = [0.16, 1, 0.3, 1];
+
+/* Headline reveal.
+
+   Each word rides up from behind a clipped box, a fraction after the one
+   before it. Transform and opacity only — no filters, nothing that forces
+   a re-raster — so this stays free on the compositor. */
+function RevealWords({ text, delay = 0, className = "" }) {
+  const words = text.split(" ");
+  return (
+    <span className={`block ${className}`}>
+      {words.map((word, i) => (
+        <Fragment key={`${word}-${i}`}>
+          {/* the clip box needs slack for descenders at line-height 0.92 */}
+          <span className="inline-block overflow-hidden pb-[0.14em] align-bottom -mb-[0.14em]">
+            <motion.span
+              initial={{ y: "115%" }}
+              animate={{ y: "0%" }}
+              transition={{ duration: 1.15, ease: EASE, delay: delay + i * 0.075 }}
+              className="inline-block"
+            >
+              {word}
+            </motion.span>
+          </span>
+          {i < words.length - 1 ? " " : null}
+        </Fragment>
+      ))}
+    </span>
+  );
+}
 
 const rise = {
   hidden: { opacity: 0, y: 28 },
@@ -80,65 +110,71 @@ export default function Home() {
         ref={heroRef}
         className="relative flex min-h-[100svh] w-full flex-col overflow-hidden bg-ink-2 grain"
       >
-        <DovetailScene className="absolute inset-y-0 z-0 right-[-26%] w-[150%] opacity-50 sm:right-[-14%] sm:w-[115%] sm:opacity-70 lg:right-[-4%] lg:w-[64%] lg:opacity-100" />
+        {/* Drafting grid sits under the piece, not over it */}
+        <div className="pointer-events-none absolute inset-0 z-0 plan-grid [mask-image:radial-gradient(ellipse_at_30%_40%,black,transparent_78%)]" />
 
-        <div className="pointer-events-none absolute inset-0 z-[2] plan-grid [mask-image:radial-gradient(ellipse_at_30%_40%,black,transparent_78%)]" />
-        <div className="pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(ellipse_80%_60%_at_78%_38%,rgba(249,115,22,0.16),transparent_70%)]" />
-        <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-ink-2 via-ink-2/85 to-transparent lg:via-ink-2/55" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-48 bg-gradient-to-t from-ink-2 to-transparent" />
+        {/* Desktop scrim: holds the left column legible, clears the piece */}
+        <div className="pointer-events-none absolute inset-0 z-[2] hidden lg:block lg:bg-[linear-gradient(90deg,var(--color-ink-2)_0%,rgba(6,14,10,0.9)_26%,rgba(6,14,10,0.34)_46%,transparent_62%)]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] hidden h-48 bg-gradient-to-t from-ink-2 to-transparent lg:block" />
 
         <motion.div
           style={{ y: heroTextY, opacity: heroFade }}
           className="relative z-10 flex flex-1 items-center"
         >
-          <div className="mx-auto w-full max-w-[1400px] px-6 pb-16 pt-36 md:px-12 md:pt-40">
+          <div className="mx-auto w-full max-w-[1400px] px-6 pb-6 pt-24 md:px-12 lg:pb-16 lg:pt-40">
             <div className="max-w-3xl">
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, ease: EASE, delay: 0.15 }}
-                className="mb-10 flex flex-wrap items-center gap-x-5 gap-y-3"
+                className="mb-7 flex items-center gap-x-3 sm:gap-x-5 lg:mb-10"
               >
-                <span className="eyebrow text-foreground/45">
+                <span className="eyebrow whitespace-nowrap text-[9px] text-foreground/45 sm:text-[10px]">
                   Furniture · Metal works · Interiors
                 </span>
-                <span className="hidden h-3 w-px bg-line-strong sm:block" />
-                <span className="eyebrow text-foreground/45">
-                  Addis Ababa, Ethiopia
+                <motion.span
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 1.4, ease: EASE, delay: 0.5 }}
+                  className="h-px flex-1 origin-left bg-gradient-to-r from-line-strong to-transparent"
+                />
+                <span className="eyebrow hidden whitespace-nowrap text-[10px] text-foreground/45 sm:block">
+                  Addis Ababa
                 </span>
               </motion.div>
 
-              <h1 className="display-xl text-[clamp(3.1rem,10.5vw,8.5rem)] text-foreground">
-                <motion.span
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 1.3, ease: EASE, delay: 0.2 }}
-                  className="block"
-                >
-                  Measured twice.
-                </motion.span>
-                <motion.span
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 1.3, ease: EASE, delay: 0.35 }}
-                  className="block italic text-accent"
-                >
-                  Built once.
-                </motion.span>
+              {/* 10.5vw orphaned "twice." onto its own line at 375px; 8.9vw
+                  keeps each line whole down to the narrowest phones. */}
+              <h1 className="display-xl text-[clamp(2.75rem,8.9vw,8.5rem)] text-foreground">
+                <RevealWords text="Measured twice." delay={0.2} />
+                <RevealWords
+                  text="Built once."
+                  delay={0.38}
+                  className="italic text-accent"
+                />
               </h1>
 
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1.1, ease: EASE, delay: 0.55 }}
-                className="mt-10 flex max-w-xl gap-6"
+                className="mt-6 flex max-w-xl gap-5 sm:gap-6 lg:mt-10"
               >
                 <span className="mt-1 h-auto w-px shrink-0 bg-gradient-to-b from-accent/70 via-accent/20 to-transparent" />
-                <p className="text-[15px] leading-[1.75] text-foreground/60 md:text-base">
+                <p className="text-[14.5px] leading-[1.7] text-foreground/60 sm:text-[15px] sm:leading-[1.75] md:text-base">
                   An Ethiopia-based design, manufacturing and construction
-                  house. Custom furniture, precision metal works and complete
-                  interior fit-outs &mdash; drawn, built in our own workshop,
-                  and installed by the same team that detailed them.
+                  house.{" "}
+                  {/* Six lines of copy crowded the piece off a phone screen,
+                      so the detail waits until there is room for it. */}
+                  <span className="sm:hidden">
+                    Furniture, metal works and interiors, built in our own
+                    workshop.
+                  </span>
+                  <span className="hidden sm:inline">
+                    Custom furniture, precision metal works and complete
+                    interior fit-outs &mdash; drawn, built in our own workshop,
+                    and installed by the same team that detailed them.
+                  </span>
                 </p>
               </motion.div>
 
@@ -146,47 +182,80 @@ export default function Home() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1.1, ease: EASE, delay: 0.7 }}
-                className="mt-12 flex flex-wrap items-center gap-x-10 gap-y-5"
+                className="mt-7 lg:mt-12"
               >
-                <Link
-                  href="/projects"
-                  className="group relative inline-flex items-center gap-4 overflow-hidden rounded-full bg-accent px-9 py-4 text-[11px] font-bold uppercase tracking-[0.2em] text-ink transition-colors duration-500 hover:bg-foreground"
-                >
-                  <span className="relative z-10">See the work</span>
-                  <ArrowRight
-                    size={15}
-                    className="relative z-10 transition-transform duration-500 group-hover:translate-x-1.5"
-                  />
-                </Link>
+                <div className="flex flex-wrap items-center gap-x-10 gap-y-4">
+                  <Link
+                    href="/projects"
+                    className="group relative inline-flex w-full items-center justify-center gap-4 overflow-hidden rounded-full bg-accent px-9 py-4 text-[11px] font-bold uppercase tracking-[0.2em] text-ink sm:w-auto"
+                  >
+                    {/* a wipe, not a colour swap — transform only */}
+                    <span className="absolute inset-0 -translate-x-full bg-foreground transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0" />
+                    <span className="relative z-10">See the work</span>
+                    <ArrowRight
+                      size={15}
+                      className="relative z-10 transition-transform duration-500 group-hover:translate-x-1.5"
+                    />
+                  </Link>
 
-                <Link
-                  href="/get-started"
-                  className="link-rule text-[11px] font-bold uppercase tracking-[0.2em] text-foreground/70 transition-colors hover:text-foreground"
-                >
-                  Start a project
-                </Link>
+                  <Link
+                    href="/get-started"
+                    className="link-rule text-[11px] font-bold uppercase tracking-[0.2em] text-foreground/70 transition-colors hover:text-foreground"
+                  >
+                    Start a project
+                  </Link>
+                </div>
 
-                <a
-                  href="tel:+251911636407"
-                  className="group flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.18em] text-foreground/40 transition-colors hover:text-accent"
-                >
-                  <span className="relative flex h-1.5 w-1.5">
-                    <span className="absolute inset-0 rounded-full bg-accent breathe" />
-                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                  </span>
-                  <span className="tnum font-mono">+251 911 636 407</span>
-                </a>
+                {/* Direct lines, held apart from the calls to action */}
+                <div className="mt-5 flex flex-col gap-y-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8">
+                  <a
+                    href="tel:+251911636407"
+                    className="group flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.18em] text-foreground/40 transition-colors hover:text-accent"
+                  >
+                    <span className="relative flex h-1.5 w-1.5 shrink-0">
+                      <span className="absolute inset-0 rounded-full bg-accent breathe" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                    </span>
+                    <span className="tnum font-mono">+251 911 636 407</span>
+                  </a>
+
+                  <a
+                    href="mailto:maizen@maizenworkshop.com.et"
+                    className="group flex items-center gap-3 font-mono text-[11px] font-bold lowercase tracking-[0.06em] text-foreground/40 transition-colors hover:text-accent"
+                  >
+                    <Mail size={13} className="shrink-0" />
+                    <span className="truncate">maizen@maizenworkshop.com.et</span>
+                  </a>
+                </div>
               </motion.div>
             </div>
           </div>
         </motion.div>
+
+        {/* The piece gets its own stage.
+
+            On a phone it used to sit behind the body copy at 38% opacity,
+            which read as a smudge rather than as the product. It now owns
+            a row of its own at the foot of the hero, at full strength,
+            with the type stacked above it — nothing overlaps.
+
+            The wrapper is positioned on small screens, so the piece lays
+            itself out inside this row. From lg the wrapper goes static and
+            collapses to nothing, and the piece resolves against the section
+            again — back to the right-hand side, alongside the type. */}
+        <div className="relative z-[1] h-[36svh] w-full shrink-0 sm:h-[42svh] lg:static lg:h-auto">
+          <HeroPiece className="inset-0 w-[106%] -translate-x-[3%] sm:w-[98%] sm:translate-x-[1%] lg:inset-y-0 lg:left-auto lg:right-[-3%] lg:w-[63%] lg:translate-x-0" />
+
+          {/* Feather the top edge into the field, ground the foot */}
+          <div className="pointer-events-none absolute inset-0 z-[2] bg-[linear-gradient(to_bottom,var(--color-ink-2)_0%,rgba(6,14,10,0.5)_14%,transparent_40%,rgba(6,14,10,0.72)_95%)] lg:hidden" />
+        </div>
 
         {/* Spec bar — figures from the company record */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, ease: EASE, delay: 0.9 }}
-          className="relative z-10 border-t border-line bg-ink-2/60 backdrop-blur-md"
+          className="relative z-10 border-t border-line bg-ink-2/90"
         >
           <div className="mx-auto grid max-w-[1400px] grid-cols-2 px-6 md:grid-cols-4 md:px-12">
             {[
@@ -221,8 +290,11 @@ export default function Home() {
       {/* ═══════════════════════════════════════════════════════════════
           DISCIPLINE BAND
           ═══════════════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden border-y border-line bg-ink py-7">
-        <div className="mask-edges flex w-max drift-slow">
+      <section className="mask-edges relative overflow-hidden border-y border-line bg-ink py-7">
+        {/* The mask lives on the static section, not on the moving strip —
+            masking a promoted layer that is several thousand pixels wide
+            re-composites the whole thing on every frame. */}
+        <div className="flex w-max drift-slow">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex shrink-0 items-center">
               {[
@@ -251,7 +323,10 @@ export default function Home() {
           OUR STORY
           ═══════════════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden bg-ink-2 py-28 md:py-40 grain">
-        <div className="pointer-events-none absolute -left-40 top-20 h-[32rem] w-[32rem] rounded-full bg-accent/[0.04] blur-[140px]" />
+        <div
+          className="bloom pointer-events-none absolute -left-64 top-0 h-[44rem] w-[44rem]"
+          style={{ "--bloom": 0.055 }}
+        />
 
         <div className="relative z-10 mx-auto max-w-[1400px] px-6 md:px-12">
           <div className="grid grid-cols-1 gap-x-20 gap-y-16 lg:grid-cols-12">
@@ -321,9 +396,12 @@ export default function Home() {
               variants={rise}
               className="relative lg:col-span-5"
             >
-              <div className="relative overflow-hidden rounded-[1.75rem] border border-line bg-surface-2/60 p-9 backdrop-blur-sm md:p-12">
+              <div className="relative overflow-hidden rounded-[1.75rem] border border-line bg-surface-2/80 p-9 md:p-12">
                 <div className="absolute inset-y-0 left-0 w-[6px] timber opacity-90" />
-                <div className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-accent/10 blur-3xl" />
+                <div
+                  className="bloom pointer-events-none absolute -right-24 -top-24 h-64 w-64"
+                  style={{ "--bloom": 0.13 }}
+                />
 
                 <SectionLabel className="mb-9">Philosophy</SectionLabel>
 
@@ -414,7 +492,7 @@ export default function Home() {
                     <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/15 to-transparent" />
                     <span className="absolute inset-0 bg-gradient-to-br from-accent/[0.14] to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
 
-                    <span className="absolute left-6 top-6 rounded-full border border-line-strong bg-ink/50 px-3.5 py-1.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-foreground/80 backdrop-blur-md">
+                    <span className="absolute left-6 top-6 rounded-full border border-line-strong bg-ink/80 px-3.5 py-1.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-foreground/80">
                       {p.engagement}
                     </span>
 
@@ -432,7 +510,7 @@ export default function Home() {
                       </span>
                     </span>
 
-                    <span className="absolute bottom-6 right-6 flex h-10 w-10 items-center justify-center rounded-full border border-accent/40 bg-ink/60 opacity-0 backdrop-blur-md transition-opacity duration-500 group-hover:opacity-100 md:bottom-8 md:right-8">
+                    <span className="absolute bottom-6 right-6 flex h-10 w-10 items-center justify-center rounded-full border border-accent/40 bg-ink/85 opacity-0 transition-opacity duration-500 group-hover:opacity-100 md:bottom-8 md:right-8">
                       <ArrowUpRight size={15} className="text-accent" />
                     </span>
                   </Link>
@@ -761,7 +839,10 @@ export default function Home() {
         ref={processRef}
         className="relative overflow-hidden border-t border-line bg-ink py-28 md:py-40"
       >
-        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[40rem] w-[40rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/[0.035] blur-[160px]" />
+        <div
+          className="bloom pointer-events-none absolute left-1/2 top-1/2 h-[54rem] w-[54rem] -translate-x-1/2 -translate-y-1/2"
+          style={{ "--bloom": 0.05 }}
+        />
 
         <div className="relative z-10 mx-auto max-w-[1400px] px-6 md:px-12">
           <motion.div {...inView} variants={rise} className="mb-20 max-w-2xl">
@@ -945,7 +1026,10 @@ export default function Home() {
           THE WORKSHOP
           ═══════════════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden bg-ink-2 py-28 md:py-36 grain">
-        <div className="pointer-events-none absolute left-1/2 top-1/3 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-accent/[0.05] blur-[150px]" />
+        <div
+          className="bloom pointer-events-none absolute left-1/2 top-1/3 h-[46rem] w-[46rem] -translate-x-1/2"
+          style={{ "--bloom": 0.07 }}
+        />
 
         <div className="relative z-10 mx-auto max-w-[1400px] px-6 md:px-12">
           <motion.div {...inView} variants={rise} className="mb-16 max-w-xl">
@@ -962,7 +1046,7 @@ export default function Home() {
           <motion.div
             {...inView}
             variants={rise}
-            className="group overflow-hidden rounded-[1.75rem] border border-line bg-surface-2/40 backdrop-blur-sm"
+            className="group overflow-hidden rounded-[1.75rem] border border-line bg-surface-2/70"
           >
             <div className="flex flex-col lg:flex-row">
               <div className="relative flex w-full flex-col justify-between gap-12 border-b border-line p-9 md:p-12 lg:w-5/12 lg:border-b-0 lg:border-r">

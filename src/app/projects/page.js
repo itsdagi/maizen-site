@@ -58,7 +58,7 @@ function ProjectCard({ project, index, onOpen }) {
 
       {/* meta */}
       <div className="absolute inset-x-0 top-0 flex items-start justify-between p-6">
-        <span className="rounded-full border border-line-strong bg-ink/50 px-3.5 py-1.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-foreground/80 backdrop-blur-md">
+        <span className="rounded-full border border-line-strong bg-ink/80 px-3.5 py-1.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-foreground/80">
           {project.engagement}
         </span>
         <span className="font-mono text-[10px] tracking-widest text-foreground/35">
@@ -102,7 +102,7 @@ function ProjectCard({ project, index, onOpen }) {
         <span className="font-mono text-[10px] text-foreground/40">
           {project.plates.length}
         </span>
-        <span className="flex h-10 w-10 items-center justify-center rounded-full border border-accent/40 bg-ink/60 backdrop-blur-md">
+        <span className="flex h-10 w-10 items-center justify-center rounded-full border border-accent/40 bg-ink/85">
           <ArrowUpRight size={15} className="text-accent" />
         </span>
       </div>
@@ -134,7 +134,7 @@ function CaseStudy({ project, onClose }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.35 }}
-      className="fixed inset-0 z-[300] overflow-y-auto bg-ink/95 backdrop-blur-xl"
+      className="fixed inset-0 z-[300] overflow-y-auto bg-ink"
       onClick={onClose}
     >
       <motion.article
@@ -150,7 +150,7 @@ function CaseStudy({ project, onClose }) {
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="fixed right-[max(1.5rem,calc((100vw-1180px)/2+1.5rem))] top-8 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-line-strong bg-ink/80 text-foreground/70 backdrop-blur-xl transition-all duration-300 hover:border-accent/50 hover:text-accent"
+          className="fixed right-[max(1.5rem,calc((100vw-1180px)/2+1.5rem))] top-8 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-line-strong bg-ink/90 text-foreground/70 transition-all duration-300 hover:border-accent/50 hover:text-accent"
         >
           <X size={17} />
         </button>
@@ -324,7 +324,10 @@ export default function ProjectsPage() {
       {/* ── Hero ── */}
       <section className="relative overflow-hidden border-b border-line bg-ink-2 px-6 pb-20 pt-36 grain md:px-12 md:pt-44">
         <div className="pointer-events-none absolute inset-0 plan-grid [mask-image:radial-gradient(ellipse_at_25%_20%,black,transparent_75%)]" />
-        <div className="pointer-events-none absolute -right-20 top-0 h-[30rem] w-[30rem] rounded-full bg-accent/[0.06] blur-[140px]" />
+        <div
+          className="bloom pointer-events-none absolute -right-32 top-0 h-[42rem] w-[42rem]"
+          style={{ "--bloom": 0.08 }}
+        />
 
         <div className="relative z-10 mx-auto max-w-[1400px]">
           <motion.div
@@ -373,7 +376,7 @@ export default function ProjectsPage() {
       </section>
 
       {/* ── Filter ── */}
-      <div className="sticky top-[5.5rem] z-50 border-b border-line bg-ink-2/85 px-6 py-4 backdrop-blur-xl md:px-12">
+      <div className="sticky top-[5.5rem] z-50 border-b border-line bg-ink-2/97 px-6 py-4 md:px-12">
         <div className="no-scrollbar mx-auto flex max-w-[1400px] gap-2 overflow-x-auto">
           {sectors.map((s) => (
             <button

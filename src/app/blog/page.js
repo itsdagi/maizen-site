@@ -48,7 +48,10 @@ export default function BlogPage() {
       {/* ── Head ── */}
       <section className="relative overflow-hidden border-b border-line px-6 pb-20 pt-36 md:px-12 md:pt-44">
         <div className="pointer-events-none absolute inset-0 plan-grid [mask-image:radial-gradient(ellipse_at_30%_10%,black,transparent_75%)]" />
-        <div className="pointer-events-none absolute -right-20 top-0 h-[28rem] w-[28rem] rounded-full bg-accent/[0.05] blur-[140px]" />
+        <div
+          className="bloom pointer-events-none absolute -right-32 top-0 h-[40rem] w-[40rem]"
+          style={{ "--bloom": 0.07 }}
+        />
 
         <motion.div
           initial={{ opacity: 0, y: 24 }}

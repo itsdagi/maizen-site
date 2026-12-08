@@ -20,7 +20,10 @@ export default function Footer() {
     <footer className="relative overflow-hidden border-t border-line bg-ink pt-24 pb-10">
       {/* a board's edge, running the full width */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[3px] timber opacity-80" />
-      <div className="pointer-events-none absolute -left-32 bottom-0 h-96 w-96 rounded-full bg-accent/[0.04] blur-[130px]" />
+      <div
+        className="bloom pointer-events-none absolute -left-48 bottom-0 h-[34rem] w-[34rem]"
+        style={{ "--bloom": 0.055 }}
+      />
 
       <div className="relative z-10 mx-auto max-w-[1400px] px-6 md:px-12">
         <div className="grid grid-cols-1 gap-x-16 gap-y-14 lg:grid-cols-12">

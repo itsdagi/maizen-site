@@ -186,6 +186,26 @@
     );
   }
 
+  /* Ambient bloom.
+
+     Painted as a gradient, never with filter: blur(). A 140px blur on a
+     32rem box is ~2 megapixels of Gaussian work on every frame it is on
+     screen; the six of these the site used to carry added up to 8Mpx a
+     frame and locked up weaker GPUs outright. A radial gradient costs
+     nothing, and at these opacities the two are indistinguishable.
+
+     Size the element to the glow's full visual extent — the old boxes
+     were sized pre-blur and the filter spread them half again as wide. */
+  .bloom {
+    border-radius: 9999px;
+    background-image: radial-gradient(
+      closest-side,
+      rgb(249 115 22 / var(--bloom, 0.06)),
+      rgb(249 115 22 / calc(var(--bloom, 0.06) * 0.42)) 46%,
+      transparent 100%
+    );
+  }
+
   /* Blueprint hairline grid */
   .plan-grid {
     background-image: linear-gradient(
@@ -288,6 +308,28 @@
     animation: maizen-breathe 4.5s ease-in-out infinite;
   }
 
+  /* ───────── Hero piece ───────── */
+
+  /* Set-out ring: one slow revolution, so the drawing never sits still */
+  @keyframes maizen-spin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to   { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+  .spin-slow {
+    animation: maizen-spin 110s linear infinite;
+    will-change: transform;
+  }
+
+  /* The piece breathes a few pixels off its shadow */
+  @keyframes maizen-float {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50%      { transform: translate3d(0, -12px, 0); }
+  }
+  .float-piece {
+    animation: maizen-float 9s var(--ease-soft) infinite;
+    will-change: transform;
+  }
+
   /* ───────── Legacy helpers kept for other routes ───────── */
   .glass-nav {
     background: rgba(6, 14, 10, 0.72);
@@ -317,7 +359,9 @@
   }
   .drift,
   .drift-slow,
-  .breathe {
+  .breathe,
+  .spin-slow,
+  .float-piece {
     animation: none !important;
   }
 }
