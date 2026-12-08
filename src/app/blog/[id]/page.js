@@ -431,7 +431,7 @@ export default function BlogPostPage() {
                     className="w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
                   />
                   <div className="absolute top-4 left-4">
-                    <span className="px-3 py-1 text-[10px] uppercase tracking-widest font-bold bg-ink-2/80 backdrop-blur-md text-accent rounded-full border border-accent/30">
+                    <span className="px-3 py-1 text-[10px] uppercase tracking-widest font-bold bg-ink-2/95 text-accent rounded-full border border-accent/30">
                       {related.category}
                     </span>
                   </div>
@@ -465,7 +465,10 @@ export default function BlogPostPage() {
 
       {/* ── CTA ── */}
       <section className="py-24 bg-ink border-t border-line relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-accent/[0.04] rounded-full blur-[140px] pointer-events-none" />
+        <div
+          className="bloom pointer-events-none absolute top-1/2 left-1/2 h-[44rem] w-[44rem] -translate-x-1/2 -translate-y-1/2"
+          style={{ "--bloom": 0.055 }}
+        />
         <div className="container mx-auto px-6 md:px-12 text-center relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
