@@ -1,0 +1,404 @@
+{
+ "aau-office-renovation": [
+  {
+   "src": "/projects/aau-office-renovation/01.webp",
+   "thumb": "/projects/aau-office-renovation/01-t.webp",
+   "w": 1600,
+   "h": 900,
+   "ratio": 1.7778
+  },
+  {
+   "src": "/projects/aau-office-renovation/02.webp",
+   "thumb": "/projects/aau-office-renovation/02-t.webp",
+   "w": 1600,
+   "h": 900,
+   "ratio": 1.7778
+  },
+  {
+   "src": "/projects/aau-office-renovation/03.webp",
+   "thumb": "/projects/aau-office-renovation/03-t.webp",
+   "w": 1600,
+   "h": 900,
+   "ratio": 1.7778
+  }
+ ],
+ "nitsu-fashion-shop": [
+  {
+   "src": "/projects/nitsu-fashion-shop/01.webp",
+   "thumb": "/projects/nitsu-fashion-shop/01-t.webp",
+   "w": 1280,
+   "h": 720,
+   "ratio": 1.7778
+  },
+  {
+   "src": "/projects/nitsu-fashion-shop/02.webp",
+   "thumb": "/projects/nitsu-fashion-shop/02-t.webp",
+   "w": 1280,
+   "h": 720,
+   "ratio": 1.7778
+  },
+  {
+   "src": "/projects/nitsu-fashion-shop/03.webp",
+   "thumb": "/projects/nitsu-fashion-shop/03-t.webp",
+   "w": 720,
+   "h": 1280,
+   "ratio": 0.5625
+  },
+  {
+   "src": "/projects/nitsu-fashion-shop/04.webp",
+   "thumb": "/projects/nitsu-fashion-shop/04-t.webp",
+   "w": 720,
+   "h": 1280,
+   "ratio": 0.5625
+  },
+  {
+   "src": "/projects/nitsu-fashion-shop/05.webp",
+   "thumb": "/projects/nitsu-fashion-shop/05-t.webp",
+   "w": 720,
+   "h": 1280,
+   "ratio": 0.5625
+  }
+ ],
+ "gofa-mini-shop": [
+  {
+   "src": "/projects/gofa-mini-shop/01.webp",
+   "thumb": "/projects/gofa-mini-shop/01-t.webp",
+   "w": 960,
+   "h": 540,
+   "ratio": 1.7778
+  },
+  {
+   "src": "/projects/gofa-mini-shop/02.webp",
+   "thumb": "/projects/gofa-mini-shop/02-t.webp",
+   "w": 960,
+   "h": 540,
+   "ratio": 1.7778
+  },
+  {
+   "src": "/projects/gofa-mini-shop/03.webp",
+   "thumb": "/projects/gofa-mini-shop/03-t.webp",
+   "w": 765,
+   "h": 1020,
+   "ratio": 0.75
+  }
+ ],
+ "cheshire-cabinets-doors": [
+  {
+   "src": "/projects/cheshire-cabinets-doors/01.webp",
+   "thumb": "/projects/cheshire-cabinets-doors/01-t.webp",
+   "w": 1080,
+   "h": 810,
+   "ratio": 1.3333
+  },
+  {
+   "src": "/projects/cheshire-cabinets-doors/02.webp",
+   "thumb": "/projects/cheshire-cabinets-doors/02-t.webp",
+   "w": 960,
+   "h": 1280,
+   "ratio": 0.75
+  },
+  {
+   "src": "/projects/cheshire-cabinets-doors/03.webp",
+   "thumb": "/projects/cheshire-cabinets-doors/03-t.webp",
+   "w": 810,
+   "h": 1080,
+   "ratio": 0.75
+  },
+  {
+   "src": "/projects/cheshire-cabinets-doors/04.webp",
+   "thumb": "/projects/cheshire-cabinets-doors/04-t.webp",
+   "w": 810,
+   "h": 1080,
+   "ratio": 0.75
+  },
+  {
+   "src": "/projects/cheshire-cabinets-doors/05.webp",
+   "thumb": "/projects/cheshire-cabinets-doors/05-t.webp",
+   "w": 750,
+   "h": 1000,
+   "ratio": 0.75
+  },
+  {
+   "src": "/projects/cheshire-cabinets-doors/06.webp",
+   "thumb": "/projects/cheshire-cabinets-doors/06-t.webp",
+   "w": 765,
+   "h": 1020,
+   "ratio": 0.75
+  },
+  {
+   "src": "/projects/cheshire-cabinets-doors/07.webp",
+   "thumb": "/projects/cheshire-cabinets-doors/07-t.webp",
+   "w": 765,
+   "h": 1020,
+   "ratio": 0.75
+  },
+  {
+   "src": "/projects/cheshire-cabinets-doors/09.webp",
+   "thumb": "/projects/cheshire-cabinets-doors/09-t.webp",
+   "w": 765,
+   "h": 1020,
+   "ratio": 0.75
+  }
+ ],
+ "bulbula-residential-furniture": [
+  {
+   "src": "/projects/bulbula-residential-furniture/01.webp",
+   "thumb": "/projects/bulbula-residential-furniture/01-t.webp",
+   "w": 960,
+   "h": 1280,
+   "ratio": 0.75
+  },
+  {
+   "src": "/projects/bulbula-residential-furniture/02.webp",
+   "thumb": "/projects/bulbula-residential-furniture/02-t.webp",
+   "w": 960,
+   "h": 1280,
+   "ratio": 0.75
+  },
+  {
+   "src": "/projects/bulbula-residential-furniture/03.webp",
+   "thumb": "/projects/bulbula-residential-furniture/03-t.webp",
+   "w": 576,
+   "h": 1280,
+   "ratio": 0.45
+  }
+ ],
+ "tafo-warehouse": [
+  {
+   "src": "/projects/tafo-warehouse/01.webp",
+   "thumb": "/projects/tafo-warehouse/01-t.webp",
+   "w": 1536,
+   "h": 1024,
+   "ratio": 1.5
+  },
+  {
+   "src": "/projects/tafo-warehouse/02.webp",
+   "thumb": "/projects/tafo-warehouse/02-t.webp",
+   "w": 1536,
+   "h": 1024,
+   "ratio": 1.5
+  },
+  {
+   "src": "/projects/tafo-warehouse/03.webp",
+   "thumb": "/projects/tafo-warehouse/03-t.webp",
+   "w": 1536,
+   "h": 1024,
+   "ratio": 1.5
+  }
+ ],
+ "hundaf-bar-restaurant": [
+  {
+   "src": "/projects/hundaf-bar-restaurant/01.webp",
+   "thumb": "/projects/hundaf-bar-restaurant/01-t.webp",
+   "w": 1600,
+   "h": 900,
+   "ratio": 1.7778
+  },
+  {
+   "src": "/projects/hundaf-bar-restaurant/02.webp",
+   "thumb": "/projects/hundaf-bar-restaurant/02-t.webp",
+   "w": 1600,
+   "h": 900,
+   "ratio": 1.7778
+  },
+  {
+   "src": "/projects/hundaf-bar-restaurant/03.webp",
+   "thumb": "/projects/hundaf-bar-restaurant/03-t.webp",
+   "w": 1600,
+   "h": 900,
+   "ratio": 1.7778
+  },
+  {
+   "src": "/projects/hundaf-bar-restaurant/04.webp",
+   "thumb": "/projects/hundaf-bar-restaurant/04-t.webp",
+   "w": 1600,
+   "h": 900,
+   "ratio": 1.7778
+  },
+  {
+   "src": "/projects/hundaf-bar-restaurant/05.webp",
+   "thumb": "/projects/hundaf-bar-restaurant/05-t.webp",
+   "w": 1600,
+   "h": 900,
+   "ratio": 1.7778
+  }
+ ],
+ "anteneh-dining-table": [
+  {
+   "src": "/projects/anteneh-dining-table/01.webp",
+   "thumb": "/projects/anteneh-dining-table/01-t.webp",
+   "w": 775,
+   "h": 591,
+   "ratio": 1.3113
+  },
+  {
+   "src": "/projects/anteneh-dining-table/02.webp",
+   "thumb": "/projects/anteneh-dining-table/02-t.webp",
+   "w": 775,
+   "h": 591,
+   "ratio": 1.3113
+  },
+  {
+   "src": "/projects/anteneh-dining-table/03.webp",
+   "thumb": "/projects/anteneh-dining-table/03-t.webp",
+   "w": 591,
+   "h": 1280,
+   "ratio": 0.4617
+  },
+  {
+   "src": "/projects/anteneh-dining-table/04.webp",
+   "thumb": "/projects/anteneh-dining-table/04-t.webp",
+   "w": 591,
+   "h": 1280,
+   "ratio": 0.4617
+  }
+ ],
+ "bole-main-gates": [
+  {
+   "src": "/projects/bole-main-gates/01.webp",
+   "thumb": "/projects/bole-main-gates/01-t.webp",
+   "w": 960,
+   "h": 1280,
+   "ratio": 0.75
+  },
+  {
+   "src": "/projects/bole-main-gates/02.webp",
+   "thumb": "/projects/bole-main-gates/02-t.webp",
+   "w": 750,
+   "h": 1000,
+   "ratio": 0.75
+  },
+  {
+   "src": "/projects/bole-main-gates/03.webp",
+   "thumb": "/projects/bole-main-gates/03-t.webp",
+   "w": 576,
+   "h": 1280,
+   "ratio": 0.45
+  }
+ ],
+ "edgers-fashion-shop": [
+  {
+   "src": "/projects/edgers-fashion-shop/01.webp",
+   "thumb": "/projects/edgers-fashion-shop/01-t.webp",
+   "w": 483,
+   "h": 592,
+   "ratio": 0.8159
+  },
+  {
+   "src": "/projects/edgers-fashion-shop/02.webp",
+   "thumb": "/projects/edgers-fashion-shop/02-t.webp",
+   "w": 483,
+   "h": 592,
+   "ratio": 0.8159
+  },
+  {
+   "src": "/projects/edgers-fashion-shop/03.webp",
+   "thumb": "/projects/edgers-fashion-shop/03-t.webp",
+   "w": 483,
+   "h": 592,
+   "ratio": 0.8159
+  },
+  {
+   "src": "/projects/edgers-fashion-shop/04.webp",
+   "thumb": "/projects/edgers-fashion-shop/04-t.webp",
+   "w": 775,
+   "h": 592,
+   "ratio": 1.3091
+  },
+  {
+   "src": "/projects/edgers-fashion-shop/05.webp",
+   "thumb": "/projects/edgers-fashion-shop/05-t.webp",
+   "w": 775,
+   "h": 592,
+   "ratio": 1.3091
+  },
+  {
+   "src": "/projects/edgers-fashion-shop/06.webp",
+   "thumb": "/projects/edgers-fashion-shop/06-t.webp",
+   "w": 775,
+   "h": 591,
+   "ratio": 1.3113
+  },
+  {
+   "src": "/projects/edgers-fashion-shop/07.webp",
+   "thumb": "/projects/edgers-fashion-shop/07-t.webp",
+   "w": 775,
+   "h": 591,
+   "ratio": 1.3113
+  }
+ ],
+ "dow-office-interior": [
+  {
+   "src": "/projects/dow-office-interior/01.webp",
+   "thumb": "/projects/dow-office-interior/01-t.webp",
+   "w": 1600,
+   "h": 1070,
+   "ratio": 1.4953
+  },
+  {
+   "src": "/projects/dow-office-interior/02.webp",
+   "thumb": "/projects/dow-office-interior/02-t.webp",
+   "w": 1600,
+   "h": 1070,
+   "ratio": 1.4953
+  },
+  {
+   "src": "/projects/dow-office-interior/03.webp",
+   "thumb": "/projects/dow-office-interior/03-t.webp",
+   "w": 1600,
+   "h": 1071,
+   "ratio": 1.4939
+  },
+  {
+   "src": "/projects/dow-office-interior/04.webp",
+   "thumb": "/projects/dow-office-interior/04-t.webp",
+   "w": 1600,
+   "h": 1071,
+   "ratio": 1.4939
+  },
+  {
+   "src": "/projects/dow-office-interior/05.webp",
+   "thumb": "/projects/dow-office-interior/05-t.webp",
+   "w": 1600,
+   "h": 1071,
+   "ratio": 1.4939
+  }
+ ],
+ "ccrda-meeting-room": [
+  {
+   "src": "/projects/ccrda-meeting-room/01.webp",
+   "thumb": "/projects/ccrda-meeting-room/01-t.webp",
+   "w": 1600,
+   "h": 900,
+   "ratio": 1.7778
+  },
+  {
+   "src": "/projects/ccrda-meeting-room/02.webp",
+   "thumb": "/projects/ccrda-meeting-room/02-t.webp",
+   "w": 1600,
+   "h": 900,
+   "ratio": 1.7778
+  },
+  {
+   "src": "/projects/ccrda-meeting-room/03.webp",
+   "thumb": "/projects/ccrda-meeting-room/03-t.webp",
+   "w": 1600,
+   "h": 900,
+   "ratio": 1.7778
+  },
+  {
+   "src": "/projects/ccrda-meeting-room/04.webp",
+   "thumb": "/projects/ccrda-meeting-room/04-t.webp",
+   "w": 1431,
+   "h": 1080,
+   "ratio": 1.325
+  },
+  {
+   "src": "/projects/ccrda-meeting-room/05.webp",
+   "thumb": "/projects/ccrda-meeting-room/05-t.webp",
+   "w": 1600,
+   "h": 900,
+   "ratio": 1.7778
+  }
+ ]
+}

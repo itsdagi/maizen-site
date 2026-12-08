@@ -1,0 +1,323 @@
+@import "tailwindcss";
+
+/* ══════════════════════════════════════════════════════════════════════
+   MAIZEN — DESIGN SYSTEM
+   Palette is unchanged: deep green ground, off-white ink, orange accent.
+   Added tokens are only *shades* of those same three hues.
+   ══════════════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* ── Brand (unchanged) ── */
+  --color-background: #0b1a14;
+  --color-foreground: #ecfdf5;
+  --color-accent: #f97316;
+  --color-muted: #1e3a2b;
+
+  /* ── Ground: darker / lighter steps of the same green ── */
+  --color-ink: #040907;
+  --color-ink-2: #060e0a;
+  --color-ink-3: #09150e;
+  --color-surface: #0b1a14;
+  --color-surface-2: #0d1f16;
+  --color-surface-3: #142b1e;
+
+  /* ── Accent steps ── */
+  --color-accent-deep: #c2560c;
+  --color-accent-soft: #fbbf24;
+
+  /* ── Timber: orange x deep-green mixes. Material tones, not new hues ── */
+  --color-timber-900: #130e08;
+  --color-timber-700: #26180d;
+  --color-timber-500: #432a14;
+  --color-timber-300: #74461d;
+  --color-timber-100: #b9702b;
+
+  /* ── Hairlines ── */
+  --color-line: rgba(236, 253, 245, 0.08);
+  --color-line-strong: rgba(236, 253, 245, 0.16);
+  --color-line-accent: rgba(249, 115, 22, 0.22);
+
+  /* ── Type ── */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, Cambria,
+    "Times New Roman", Times, serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, Cambria,
+    "Times New Roman", Times, serif;
+  --font-mono: var(--font-space-grotesk), ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+
+  /* ── Motion ── */
+  --ease-craft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+@layer base {
+  :root {
+    --background: #0b1a14;
+    --foreground: #ecfdf5;
+    --grain-opacity: 0.035;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-ink-2);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #0b1a14;
+  }
+
+  /* Display type: optical refinement for Fraunces */
+  .font-display,
+  .font-serif {
+    font-variation-settings: "SOFT" 0, "WONK" 0;
+    font-feature-settings: "liga", "kern";
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Scrollbar, in palette */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #060e0a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e3a2b;
+    border: 2px solid #060e0a;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2d5541;
+  }
+}
+
+@layer utilities {
+  /* ───────── Texture ───────── */
+
+  /* Fine film grain, laid over any section */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Timber grain — layered gradients read as sawn wood */
+  .timber {
+    background-color: #130e08;
+    background-image:
+      repeating-linear-gradient(
+        92deg,
+        rgba(185, 112, 43, 0.07) 0px,
+        rgba(185, 112, 43, 0) 2px,
+        rgba(0, 0, 0, 0.28) 5px,
+        rgba(185, 112, 43, 0.04) 9px,
+        rgba(185, 112, 43, 0) 13px
+      ),
+      repeating-linear-gradient(
+        88deg,
+        rgba(116, 70, 29, 0.18) 0px,
+        rgba(0, 0, 0, 0) 7px,
+        rgba(0, 0, 0, 0.2) 17px,
+        rgba(116, 70, 29, 0.1) 26px
+      ),
+      linear-gradient(100deg, #26180d 0%, #130e08 55%, #0b1a14 100%);
+  }
+
+  /* End-grain: concentric growth rings */
+  .end-grain {
+    background-color: #1a120a;
+    background-image:
+      repeating-radial-gradient(
+        circle at 22% 120%,
+        rgba(185, 112, 43, 0.12) 0px,
+        rgba(0, 0, 0, 0.3) 6px,
+        rgba(185, 112, 43, 0.06) 11px,
+        rgba(0, 0, 0, 0.22) 18px
+      );
+  }
+
+  /* Hairline rules */
+  .rule-x {
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      rgba(236, 253, 245, 0.14) 12%,
+      rgba(236, 253, 245, 0.14) 88%,
+      transparent
+    );
+  }
+  .rule-accent {
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      rgba(249, 115, 22, 0.45),
+      transparent
+    );
+  }
+
+  /* Blueprint hairline grid */
+  .plan-grid {
+    background-image: linear-gradient(
+        rgba(236, 253, 245, 0.025) 1px,
+        transparent 1px
+      ),
+      linear-gradient(90deg, rgba(236, 253, 245, 0.025) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  /* ───────── Type helpers ───────── */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+  }
+
+  .display-xl {
+    font-family: var(--font-display);
+    font-weight: 300;
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Animated underline for quiet links */
+  .link-rule {
+    position: relative;
+  }
+  .link-rule::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s var(--ease-craft);
+  }
+  .link-rule:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* ───────── Masks & motion ───────── */
+  .mask-edges {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent,
+      black 10%,
+      black 90%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      black 10%,
+      black 90%,
+      transparent
+    );
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent);
+    mask-image: linear-gradient(to bottom, black 55%, transparent);
+  }
+
+  @keyframes maizen-drift {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+  .drift {
+    animation: maizen-drift 48s linear infinite;
+    will-change: transform;
+  }
+  .drift-slow {
+    animation: maizen-drift 90s linear infinite;
+    will-change: transform;
+  }
+
+  @keyframes maizen-breathe {
+    0%, 100% {
+      opacity: 0.35;
+    }
+    50% {
+      opacity: 0.8;
+    }
+  }
+  .breathe {
+    animation: maizen-breathe 4.5s ease-in-out infinite;
+  }
+
+  /* ───────── Legacy helpers kept for other routes ───────── */
+  .glass-nav {
+    background: rgba(6, 14, 10, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(236, 253, 245, 0.06);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 40px rgba(249, 115, 22, 0.35);
+  }
+
+  .hide-scrollbar::-webkit-scrollbar,
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar,
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .drift,
+  .drift-slow,
+  .breathe {
+    animation: none !important;
+  }
+}
